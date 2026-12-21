@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w layout">
+  <div class="prose">
+    {{ with .Params.image }}{{ if not $.Params.hideImage }}<figure class="hero-img">{{ partial "img.html" (dict "src" . "alt" "" "eager" true) }}</figure>{{ end }}{{ end }}
+    {{ .Content }}
+  </div>
+  {{ partial "aside.html" . }}
+</div></section>
+{{ $more := first 6 (where (where site.RegularPages "Section" "nyheter") "Permalink" "!=" .Permalink).ByDate.Reverse }}
+{{ partial "news-carousel.html" (dict "pages" $more "title" (i18n "moreNews")) }}
+{{ end }}

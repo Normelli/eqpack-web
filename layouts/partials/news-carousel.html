@@ -1,0 +1,12 @@
+<section class="sec"><div class="w" data-carousel>
+  {{ with .eyebrow }}<p class="eyebrow up">{{ . }}</p>{{ end }}
+  <div class="head">
+    <h2 class="h2">{{ .title }}</h2>
+    <div class="count up"><span data-counter aria-live="polite">01 / {{ printf "%02d" (len .pages) }}</span>
+      <button type="button" data-prev aria-label="{{ i18n "prevNews" }}">←</button>
+      <button type="button" data-next aria-label="{{ i18n "nextNews" }}">→</button>
+    </div>
+  </div>
+  <div class="news">{{ range .pages }}{{ partial "news-card.html" . }}{{ end }}</div>
+  <div class="allnews"><a class="more up" href="{{ partial "ref.html" "/nyheter" }}">{{ i18n "allNews" }}</a></div>
+</div></section>

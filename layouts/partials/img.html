@@ -1,0 +1,7 @@
+{{- /* Visar en bild om filen finns i static/, annars en neutral platshållare. Anrop: partial "img.html" (dict "src" "/media/..." "alt" "" "class" "" "eager" false) */ -}}
+{{- $src := .src -}}
+{{- if and $src (or (hasPrefix $src "http") (fileExists (printf "static%s" $src))) -}}
+<img src="{{ if hasPrefix $src "http" }}{{ $src }}{{ else }}{{ strings.TrimPrefix "/" $src | relURL }}{{ end }}" alt="{{ .alt | default "" }}"{{ with .class }} class="{{ . }}"{{ end }} {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+<span class="missing{{ with .class }} {{ . }}{{ end }}" aria-hidden="true"></span>
+{{- end -}}

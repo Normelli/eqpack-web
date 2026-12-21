@@ -1,0 +1,3 @@
+{{- /* Ger länken till en sida på aktuellt språk: partial "ref.html" "/kontakt" */ -}}
+{{- $u := "" -}}{{- with site.GetPage . }}{{ $u = .RelPermalink }}{{ end -}}
+{{- return $u -}}

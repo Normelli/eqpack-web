@@ -1,0 +1,191 @@
+baseURL = "https://eqpack.se/"
+title = "EQpack AB"
+defaultContentLanguage = "sv"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[privacy.youtube]
+  privacyEnhanced = true
+
+# ---------- Svenska (standard, ligger i roten) ----------
+[languages.sv]
+  languageName = "Svenska"
+  languageCode = "sv-SE"
+  weight = 1
+  contentDir = "content/sv"
+  [languages.sv.params]
+    tagline = "Proffs på produktanpassat emballage"
+    description = "EQpack är en oberoende emballageleverantör som är specialiserad på produktanpassade förpackningslösningar för industrin."
+    categories = ["Material", "Produkter", "Kundanpassat"]
+
+  [[languages.sv.menus.main]]
+    name = "EQpack AB"
+    pageRef = "/eqpack-ab"
+    weight = 10
+  [[languages.sv.menus.main]]
+    name = "Branscher"
+    pageRef = "/branscher"
+    weight = 20
+  [[languages.sv.menus.main]]
+    name = "Produkter och material"
+    pageRef = "/produkter-och-material"
+    weight = 30
+  [[languages.sv.menus.main]]
+    name = "Kvalité & Miljö"
+    pageRef = "/kvalite-miljo"
+    weight = 40
+  [[languages.sv.menus.main]]
+    name = "Referenser"
+    pageRef = "/referenser"
+    weight = 50
+  [[languages.sv.menus.main]]
+    name = "Nyheter"
+    pageRef = "/nyheter"
+    weight = 60
+
+  [[languages.sv.menus.erbjudande]]
+    name = "Produkter och material"
+    pageRef = "/produkter-och-material"
+    weight = 10
+  [[languages.sv.menus.erbjudande]]
+    name = "Konsumentförpackningar"
+    pageRef = "/konsumentforpackningar"
+    weight = 20
+  [[languages.sv.menus.erbjudande]]
+    name = "Monteringssystem"
+    pageRef = "/monteringssystem"
+    weight = 30
+  [[languages.sv.menus.erbjudande]]
+    name = "Import"
+    pageRef = "/import"
+    weight = 40
+
+  [[languages.sv.menus.om]]
+    name = "EQpack AB"
+    pageRef = "/eqpack-ab"
+    weight = 10
+  [[languages.sv.menus.om]]
+    name = "Branscher"
+    pageRef = "/branscher"
+    weight = 20
+  [[languages.sv.menus.om]]
+    name = "Kvalité & Miljö"
+    pageRef = "/kvalite-miljo"
+    weight = 30
+  [[languages.sv.menus.om]]
+    name = "Referenser"
+    pageRef = "/referenser"
+    weight = 40
+  [[languages.sv.menus.om]]
+    name = "Nyheter"
+    pageRef = "/nyheter"
+    weight = 50
+
+  [[languages.sv.menus.info]]
+    name = "Kontaktpersoner"
+    pageRef = "/kontakt"
+    weight = 10
+  [[languages.sv.menus.info]]
+    name = "GDPR och cookies"
+    pageRef = "/gdpr"
+    weight = 20
+  [[languages.sv.menus.info]]
+    name = "PPWR"
+    pageRef = "/ppwr"
+    weight = 30
+
+# ---------- Engelska (under /en/) ----------
+[languages.en]
+  languageName = "English"
+  languageCode = "en-GB"
+  weight = 2
+  contentDir = "content/en"
+  [languages.en.permalinks.page]
+    branscher = "/industries/:slug/"
+    produkter-och-material = "/products-and-materials/:slug/"
+    nyheter = "/news/:slug/"
+  [languages.en.permalinks.section]
+    branscher = "/industries/"
+    produkter-och-material = "/products-and-materials/"
+    nyheter = "/news/"
+  [languages.en.params]
+    tagline = "Experts in product-adapted packaging"
+    description = "EQpack is an independent packaging supplier specialising in product-adapted packaging solutions for industry."
+    categories = ["Materials", "Products", "Custom-made"]
+
+  [[languages.en.menus.main]]
+    name = "About us"
+    pageRef = "/eqpack-ab"
+    weight = 10
+  [[languages.en.menus.main]]
+    name = "Industries"
+    pageRef = "/branscher"
+    weight = 20
+  [[languages.en.menus.main]]
+    name = "Products & materials"
+    pageRef = "/produkter-och-material"
+    weight = 30
+  [[languages.en.menus.main]]
+    name = "Quality & environment"
+    pageRef = "/kvalite-miljo"
+    weight = 40
+  [[languages.en.menus.main]]
+    name = "References"
+    pageRef = "/referenser"
+    weight = 50
+  [[languages.en.menus.main]]
+    name = "News"
+    pageRef = "/nyheter"
+    weight = 60
+
+  [[languages.en.menus.erbjudande]]
+    name = "Products and materials"
+    pageRef = "/produkter-och-material"
+    weight = 10
+  [[languages.en.menus.erbjudande]]
+    name = "Consumer packaging"
+    pageRef = "/konsumentforpackningar"
+    weight = 20
+  [[languages.en.menus.erbjudande]]
+    name = "Assembly systems"
+    pageRef = "/monteringssystem"
+    weight = 30
+  [[languages.en.menus.erbjudande]]
+    name = "Import"
+    pageRef = "/import"
+    weight = 40
+
+  [[languages.en.menus.om]]
+    name = "About EQpack"
+    pageRef = "/eqpack-ab"
+    weight = 10
+  [[languages.en.menus.om]]
+    name = "Industries"
+    pageRef = "/branscher"
+    weight = 20
+  [[languages.en.menus.om]]
+    name = "Quality & Environment"
+    pageRef = "/kvalite-miljo"
+    weight = 30
+  [[languages.en.menus.om]]
+    name = "References"
+    pageRef = "/referenser"
+    weight = 40
+  [[languages.en.menus.om]]
+    name = "News"
+    pageRef = "/nyheter"
+    weight = 50
+
+  [[languages.en.menus.info]]
+    name = "Contact people"
+    pageRef = "/kontakt"
+    weight = 10
+  [[languages.en.menus.info]]
+    name = "Privacy and cookies"
+    pageRef = "/gdpr"
+    weight = 20
+  [[languages.en.menus.info]]
+    name = "PPWR"
+    pageRef = "/ppwr"
+    weight = 30

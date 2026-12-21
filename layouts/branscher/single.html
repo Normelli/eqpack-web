@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w">
+  <div class="layout">
+    <div class="prose">
+      {{ with .Params.image }}<figure class="hero-img">{{ partial "img.html" (dict "src" . "alt" "" "eager" true) }}</figure>{{ end }}
+      {{ .Content }}
+    </div>
+    {{ partial "aside.html" . }}
+  </div>
+  {{ with .Params.products }}
+  <h2 class="h2" style="margin-top:72px;font-size:clamp(28px,3.4vw,44px)">{{ i18n "materialsAndProducts" }}</h2>
+  <div class="pgrid">
+    {{ range . }}{{ with site.GetPage (printf "/produkter-och-material/%s" .) }}{{ partial "product-card.html" . }}{{ end }}{{ end }}
+  </div>
+  {{ end }}
+</div></section>
+{{ end }}

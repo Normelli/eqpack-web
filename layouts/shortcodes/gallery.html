@@ -1,0 +1,2 @@
+{{- /* {{< gallery >}} en bildsökväg per rad {{< /gallery >}} */ -}}
+<div class="gallery">{{ range split (trim .Inner "\n ") "\n" }}{{ $s := trim . " " }}{{ if $s }}<a href="{{ strings.TrimPrefix "/" $s | relURL }}">{{ partial "img.html" (dict "src" $s "alt" "") }}</a>{{ end }}{{ end }}</div>

@@ -1,0 +1,21 @@
+{{ $k := site.Data.kontakt }}
+<footer class="ft"><div class="w">
+  <div class="cols">
+    <div>
+      <img src="{{ "images/logo-small.png" | relURL }}" alt="" width="56" height="61" style="margin-bottom:16px"><br>
+      <strong>EQpack AB</strong><br>
+      {{ $k.postadress }}<br>
+      {{ i18n "visit" }}: {{ $k.besoksadress }}<br>
+      <a href="tel:{{ $k.telefon_href }}">{{ $k.telefon }}</a>
+      <a href="mailto:{{ $k.epost }}">{{ $k.epost }}</a>
+    </div>
+    <div><h2 class="up">{{ i18n "offer" }}</h2>{{ range site.Menus.erbjudande }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</div>
+    <div><h2 class="up">{{ i18n "about" }}</h2>{{ range site.Menus.om }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</div>
+    <div><h2 class="up">{{ i18n "info" }}</h2>{{ range site.Menus.info }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</div>
+    <div><h2 class="up">{{ i18n "follow" }}</h2>
+      {{ with $k.linkedin }}<a href="{{ . }}" rel="noopener">LinkedIn</a>{{ end }}
+      {{ with $k.instagram }}<a href="{{ . }}" rel="noopener">Instagram</a>{{ end }}
+    </div>
+  </div>
+  <div class="legal"><span>© {{ now.Year }} EQpack AB. {{ i18n "rights" }}</span><span>VAT {{ $k.vat }} · Fax {{ $k.fax }}</span></div>
+</div></footer>

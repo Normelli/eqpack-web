@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w layout">
+  <div class="prose">
+    {{ with .Params.image }}<figure class="hero-img">{{ partial "img.html" (dict "src" . "alt" $.Title "eager" true) }}</figure>{{ end }}
+    {{ .Content }}
+    {{ with .Params.gallery }}
+    <h2>{{ i18n "images" }}</h2>
+    <div class="gallery">{{ range . }}<a href="{{ strings.TrimPrefix "/" . | relURL }}">{{ partial "img.html" (dict "src" . "alt" "") }}</a>{{ end }}</div>
+    {{ end }}
+    {{ with .Params.pdf }}<p><a href="{{ strings.TrimPrefix "/" . | relURL }}">{{ i18n "downloadSheet" }}</a></p>{{ end }}
+  </div>
+  {{ partial "aside.html" . }}
+</div></section>
+{{ end }}

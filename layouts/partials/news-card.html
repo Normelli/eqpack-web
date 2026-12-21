@@ -1,0 +1,9 @@
+<a class="nc" href="{{ .RelPermalink }}">
+  <div class="pic">{{ partial "img.html" (dict "src" (or .Params.listImage .Params.image) "alt" "") }}</div>
+  <div class="body">
+    <time class="up" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    <h3>{{ .Title }}</h3>
+    <p>{{ with .Params.summary }}{{ . | truncate 140 }}{{ else }}{{ .Summary | plainify | truncate 140 }}{{ end }}</p>
+    <span class="l up">{{ i18n "readMore" }}</span>
+  </div>
+</a>

@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w">
+  <div class="cases">
+    {{ range .Params.cases }}
+    <article class="case">
+      <div class="pic">{{ partial "img.html" (dict "src" .image "alt" "") }}</div>
+      <div>
+        <h2>{{ .title }}</h2>
+        <dl>
+          <div><dt>{{ i18n "challenge" }}</dt><dd>{{ .utmaning }}</dd></div>
+          <div><dt>{{ i18n "solution" }}</dt><dd>{{ .losning }}</dd></div>
+          <div><dt>{{ i18n "result" }}</dt><dd>{{ .resultat }}</dd></div>
+        </dl>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ with .Content }}<div class="prose" style="margin-top:56px">{{ . }}</div>{{ end }}
+</div></section>
+{{ end }}

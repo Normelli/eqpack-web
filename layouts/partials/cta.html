@@ -1,0 +1,8 @@
+{{ $k := site.Data.kontakt }}
+<section class="cta" aria-label="{{ i18n "contactUs" }}"><div class="w">
+  <h2 class="h2">{{ i18n "ctaTitle" }}</h2>
+  <div class="btns">
+    <a class="btn btn-d up" href="mailto:{{ $k.epost }}">{{ $k.epost }}</a>
+    <a class="btn btn-od up" href="tel:{{ $k.telefon_href }}">{{ $k.telefon }}</a>
+  </div>
+</div></section>

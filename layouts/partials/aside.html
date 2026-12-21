@@ -1,0 +1,7 @@
+{{ $k := site.Data.kontakt }}
+<aside class="aside" aria-label="{{ i18n "contactUs" }}">
+  <h2>{{ i18n "asideTitle" }}</h2>
+  <p>{{ i18n "asideText" }}</p>
+  <a class="btn btn-d up" href="mailto:{{ $k.epost }}">{{ $k.epost }}</a>
+  <a class="btn btn-od up" href="tel:{{ $k.telefon_href }}">{{ $k.telefon }}</a>
+</aside>

@@ -1,0 +1,11 @@
+epost = "info@eqpack.se"
+telefon = "016-15 02 70"
+telefon_href = "+4616150270"
+fax = "016-13 43 60"
+vat = "SE556444825501"
+postadress = "Box 577, 631 08 Eskilstuna"
+besoksadress = "Björksgatan 8B, 632 21 Eskilstuna"
+karta = "https://www.google.com/maps/search/?api=1&query=EQpack+AB+Bj%C3%B6rksgatan+8B+Eskilstuna"
+linkedin = "https://www.linkedin.com/company/eqpack-ab"
+# Fyll i adressen så visas Instagram i sidfoten:
+instagram = ""

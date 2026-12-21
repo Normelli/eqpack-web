@@ -1,0 +1,19 @@
+{{ $cur := . }}
+<div class="util up"><div class="w">
+  <a href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "findContact" }}</a>
+  <nav aria-label="{{ i18n "languages" }}" style="display:contents">
+  {{- range .AllTranslations }}
+    <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.LanguageCode }}"{{ if eq .Language.Lang $cur.Language.Lang }} aria-current="true"{{ else }} class="dim"{{ end }}>{{ upper .Language.Lang }}<span class="sr"> – {{ .Language.LanguageName }}</span></a>
+  {{- end }}
+  </nav>
+</div></div>
+<header class="w hd">
+  <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "images/logo-small.png" | relURL }}" alt="" width="44" height="48">EQpack</a>
+  <nav class="nav up" aria-label="{{ i18n "mainMenu" }}">
+    {{- range site.Menus.main }}
+      {{- $active := or ($cur.IsMenuCurrent "main" .) (and .Page ($cur.IsDescendant .Page)) }}
+      <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  <a class="btn btn-w up" href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "contactUs" }}</a>
+</header>

@@ -1,0 +1,8 @@
+{{- /* {{< video src="/media/x.mp4" caption="Text" >}} */ -}}
+{{- $src := .Get "src" -}}
+<figure class="media">
+  {{- if fileExists (printf "static%s" $src) }}
+  <video controls preload="metadata" playsinline src="{{ strings.TrimPrefix "/" $src | relURL }}"></video>
+  {{- else }}<span class="missing">{{ i18n "videoMissing" }}: {{ path.Base $src }}</span>{{ end }}
+  {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

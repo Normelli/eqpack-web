@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w">
+  <div class="prose">{{ .Content }}</div>
+  <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+</div></section>
+{{ end }}

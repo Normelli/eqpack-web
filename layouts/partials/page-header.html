@@ -1,0 +1,10 @@
+<section class="ph"><div class="w">
+  <nav class="crumbs" aria-label="{{ i18n "breadcrumbs" }}">
+    <a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a>
+    {{- if and .IsPage .Parent (not .Parent.IsHome) }}<span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>{{ end }}
+  </nav>
+  {{ with .Params.eyebrow }}<p class="eyebrow up">{{ . }}</p>{{ end }}
+  <h1 class="h1">{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  {{ if and (eq .Section "nyheter") .IsPage }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>{{ end }}
+</div></section>

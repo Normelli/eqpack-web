@@ -1,0 +1,6 @@
+{{- $src := .Destination -}}
+{{- if or (hasPrefix $src "http") (fileExists (printf "static%s" $src)) -}}
+<figure><img src="{{ if hasPrefix $src "http" }}{{ $src }}{{ else }}{{ strings.TrimPrefix "/" $src | relURL }}{{ end }}" alt="{{ .Text }}" loading="lazy" decoding="async">{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+<figure><span class="missing">{{ i18n "imageMissing" }}: {{ path.Base $src }}</span></figure>
+{{- end -}}

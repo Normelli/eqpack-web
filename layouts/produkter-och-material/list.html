@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w">
+  <div class="prose">{{ .Content }}</div>
+  {{ $cats := slice }}{{ range .Pages }}{{ with .Params.category }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
+  <div class="filters" data-filters="#produkter" role="group" aria-label="{{ i18n "filterProducts" }}">
+    <button type="button" data-filter="*" aria-pressed="true">{{ i18n "showAll" }}</button>
+    {{ range site.Params.categories }}{{ if in $cats . }}<button type="button" data-filter="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>{{ end }}{{ end }}
+  </div>
+  <div class="pgrid" id="produkter">
+    {{ range .Pages.ByTitle }}{{ partial "product-card.html" . }}{{ end }}
+  </div>
+</div></section>
+{{ end }}

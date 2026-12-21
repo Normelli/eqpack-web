@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w">
+  <div class="prose">{{ .Content }}</div>
+  <h2 class="h2" style="margin-top:64px;font-size:clamp(28px,3.4vw,44px)">{{ i18n "specialisedFor" | safeHTML }}</h2>
+  <div class="cards">
+    {{ range $i, $b := .Pages.ByWeight }}
+    <a class="card" href="{{ $b.RelPermalink }}">
+      <div class="top has-img tone-{{ $b.Params.tone }}">{{ partial "img.html" (dict "src" $b.Params.image "alt" "") }}<span>{{ printf "%02d" (add $i 1) }}</span></div>
+      <h3>{{ $b.Title }}</h3>
+      <p>{{ $b.Params.summary }}</p>
+      <span class="m up">{{ i18n "readMore" }}</span>
+    </a>
+    {{ end }}
+  </div>
+</div></section>
+{{ end }}

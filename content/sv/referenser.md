@@ -1,0 +1,28 @@
+---
+title: "Referenser"
+eyebrow: "Kundcase"
+lead: "Kontakta oss och tala om vad ni behöver. Vi hittar lösningar på de flesta emballageproblem."
+layout: "referenser"
+aliases: ["/sv_se/referenser/"]
+cases:
+  - title: "Mer space med EQSpacer"
+    image: "/media/2016/05/ref1.jpg"
+    utmaning: "Att få ett bättre mellanlägg med högre slitstyrka för att den skall kunna användas flera gånger."
+    losning: "Byta ut foam mot non-woven och ha en tunnare wellskiva som kärnmaterial. Ger en starkare, tåligare och tunnare skiva!"
+    resultat: "Förutom en skiva som kan återanvändas flera gånger har transport- och lagringskostnaderna minskat med 50%! Tidigare 1 lastbil+släp i veckan gav 1 lastbil+släp varannan vecka!"
+  - title: "Så sparar vi miljoner åt vår kund"
+    image: "/media/2016/05/ref2.jpg"
+    utmaning: "Kunden har som returemballage en foampåse som sitter i var ände på varannan vindruta i racks. Detta för att förhindra att rutorna slår mot varandra under transport. Dock har de problem då påsarna i princip slits sönder varje gång de ska tas av."
+    losning: "Vi tar fram ett emballage i ett nålat polyestermaterial, dyrare i inköp men i stort sett omöjligt att slita sönder och slita ut."
+    resultat: "Från att ha hållit i max två loopar håller de nu i flera år."
+  - title: "Skottsäkert?"
+    image: "/media/2016/05/ref3.jpg"
+    utmaning: "Kund som har problem med en säkerhetsplugg vid provtryckning av hydraulsystem vid slutkontroll av färdigmonterade bilar. I vissa fall löser pluggen ut och skjuter iväg med hög hastighet och kan förorsaka skador på personalen. Ett viktigt krav är att materialet måste vara mycket genomsläppligt för luft men så starkt att det inte kan gå sönder av pluggen."
+    losning: "Vi tar fram en specialprodukt som väl motsvarar de krav som ställs. Materialet är från början avsett att skydda gräset på golfbanor från isbränna och påskynda tillväxten av gräset på våren!"
+    resultat: "Produkten testas och godkännes. Provningar kan nu genomföras utan risk för personalen."
+  - title: "Inget trassel på trådarna"
+    image: "/media/2016/05/ref4.jpg"
+    utmaning: "Kunden har långa polyetenslangar för att dra elkablaget genom rambalken. Dessa är ett engångsemballage, förhållandevis dyra i inköp. Dessutom fastnar de i små grader och ojämnheter i balkarna vilket försvårar för monteringspersonalen samt risk för skador på kablaget."
+    losning: "Vi tar fram en lösning baserad på ett tyg som är avsett för air-bags till bilar, ett tyg med mycket höga kvalitetskrav."
+    resultat: "Vi har nu under närmare tio år levererat ett ständigt utökat sortiment av kablagepåsar till en mycket nöjd kund."
+---

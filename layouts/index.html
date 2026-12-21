@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $branscher := (site.GetPage "/branscher").Pages.ByWeight }}
+<section class="hero">
+  <div class="w hero-main">
+    <div>
+      <p class="eyebrow up">{{ .Params.eyebrow }}</p>
+      <h1 class="h1">{{ .Params.hero_title | safeHTML }}</h1>
+      <p class="lead">{{ .Params.hero_text }}</p>
+      <div class="btns"><a class="btn btn-w up" href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "contactUs" }}</a><a class="btn btn-o up" href="#branscher">{{ i18n "ourIndustries" }}</a></div>
+    </div>
+    <div class="art" role="img" aria-label="{{ i18n "cubeLabel" }}">
+      <span class="glow"></span>
+      <span class="sq" style="left:12%;bottom:22%;width:34px;height:34px;background:#4caf48;--d:0s;--t:7s;--dx:-20px"></span>
+      <span class="sq" style="left:24%;bottom:10%;width:22px;height:22px;background:#e5311a;--d:1.4s;--t:6s;--dx:14px;--r:-80deg"></span>
+      <span class="sq" style="right:14%;bottom:20%;width:40px;height:40px;background:#4caf48;--d:.6s;--t:8s;--dx:24px;filter:blur(1.5px)"></span>
+      <span class="sq" style="right:26%;bottom:8%;width:26px;height:26px;background:#8fc6ec;--d:2.2s;--t:6.5s;--dx:-18px;--r:-60deg"></span>
+      <span class="sq" style="left:8%;bottom:48%;width:18px;height:18px;background:#e5311a;--d:3s;--t:7.5s;--dx:16px"></span>
+      <span class="sq" style="right:8%;bottom:50%;width:30px;height:30px;background:#fff;--d:1.8s;--t:9s;--dx:-22px;--r:-90deg;filter:blur(1.5px)"></span>
+      <span class="sq" style="left:34%;bottom:6%;width:16px;height:16px;background:#4caf48;--d:4s;--t:6s;--dx:10px"></span>
+      <span class="sq" style="right:36%;bottom:4%;width:20px;height:20px;background:#e5311a;--d:2.8s;--t:7s;--dx:-12px;--r:50deg"></span>
+      <img src="{{ "images/logo.png" | relURL }}" alt="" width="665" height="720" fetchpriority="high">
+    </div>
+  </div>
+  <nav class="w segs" aria-label="{{ i18n "industries" }}">
+    {{ range $i, $b := $branscher }}<a class="seg" href="{{ $b.RelPermalink }}"><i>{{ printf "%02d" (add $i 1) }}</i>{{ $b.Title }}</a>{{ end }}
+  </nav>
+</section>
+
+<section class="light split">
+  <div class="vis" style="background:#8fc6ec"><img src="{{ "images/logo.png" | relURL }}" alt="" loading="lazy" style="width:52%;height:auto;filter:drop-shadow(0 30px 30px rgba(14,17,22,.3))"></div>
+  <div class="txt"><p class="eyebrow up">{{ i18n "independent" }}</p>
+    <h2 class="h2">{{ .Params.intro_title | safeHTML }}</h2>
+    <p>{{ .Params.intro_text }}</p>
+    <a class="more up" href="{{ partial "ref.html" "/eqpack-ab" }}">{{ i18n "readMore" }}</a></div>
+</section>
+
+<section class="split">
+  <div class="txt right" style="order:1"><p class="eyebrow up">{{ i18n "oneContact" }}</p>
+    <h2 class="h2">{{ .Params.contact_title }}</h2>
+    <p>{{ .Params.contact_text }}</p>
+    <a class="more up" href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "findContact" }}</a></div>
+  <div class="vis gp" data-scrub style="background:#4caf48;order:0" aria-hidden="true">
+    <span class="gs g1"></span><span class="gs g2"></span><span class="gs g3"></span>
+  </div>
+</section>
+
+<section id="branscher" class="light sec"><div class="w">
+  <p class="eyebrow up">{{ i18n "industries" }}</p>
+  <h2 class="h2" style="max-width:14em">{{ .Params.industries_title | safeHTML }}</h2>
+  <div class="cards">
+    {{ range $i, $b := $branscher }}
+    <a class="card" href="{{ $b.RelPermalink }}"><div class="top tone-{{ $b.Params.tone }}"><span>{{ printf "%02d" (add $i 1) }}</span></div><h3>{{ $b.Title }}</h3><span class="m up">{{ i18n "readMore" }}</span></a>
+    {{ end }}
+  </div>
+</div></section>
+
+{{ $news := first 6 (where site.RegularPages "Section" "nyheter").ByDate.Reverse }}
+{{ partial "news-carousel.html" (dict "pages" $news "title" (i18n "news") "eyebrow" (i18n "current")) }}
+{{ end }}

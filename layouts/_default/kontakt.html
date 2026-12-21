@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $k := site.Data.kontakt }}
+{{ partial "page-header.html" . }}
+<section class="page"><div class="w">
+  <div class="contact-top">
+    <div><h2>{{ i18n "address" }}</h2>{{ i18n "postal" }}: {{ $k.postadress }}<br>{{ i18n "visiting" }}: {{ $k.besoksadress }}<br><a href="{{ $k.karta }}" rel="noopener">{{ i18n "showMap" }}</a></div>
+    <div><h2>{{ i18n "phoneEmail" }}</h2>{{ i18n "phone" }}: <a href="tel:{{ $k.telefon_href }}">{{ $k.telefon }}</a><br>{{ i18n "fax" }}: {{ $k.fax }}<br>{{ i18n "email" }}: <a href="mailto:{{ $k.epost }}">{{ $k.epost }}</a></div>
+    <div><h2>{{ i18n "companyInfo" }}</h2>EQpack AB<br>VAT no: {{ $k.vat }}</div>
+  </div>
+  <div class="prose">{{ .Content }}</div>
+  <h2 class="h2" style="margin-top:56px;font-size:clamp(28px,3.4vw,44px)">{{ i18n "contactPeople" }}</h2>
+  <div class="people">
+    {{ range .Params.people }}
+    <div class="person">
+      <div class="pic">{{ partial "img.html" (dict "src" .image "alt" "") }}</div>
+      <div class="body">
+        <h3>{{ .name }}</h3>
+        <p class="role">{{ .role }}</p>
+        {{ with .direct }}{{ i18n "direct" }}: <a href="tel:{{ replaceRE "[^+0-9]" "" (replace . "(0)" "") }}">{{ . }}</a><br>{{ end }}
+        {{ with .mobile }}{{ i18n "mobile" }}: <a href="tel:{{ replaceRE "[^+0-9]" "" (replace . "(0)" "") }}">{{ . }}</a><br>{{ end }}
+        {{ i18n "emailPattern" }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div></section>
+{{ end }}

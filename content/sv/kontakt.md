@@ -1,0 +1,31 @@
+---
+title: "Kontakta oss"
+eyebrow: "Kontakt"
+lead: "Varmt välkommen att ta första steget mot en lyckad emballagelösning. Ring eller maila oss idag så hjälper vi er att finna den bästa lösningen för era produkter."
+layout: "kontakt"
+aliases: ["/sv_se/kontakta-oss/"]
+people:
+  - name: "Johan Tjernell"
+    role: "VD / Ägare"
+    mobile: "+46 (0)76-9484949"
+    image: "/media/2016/05/jt3.jpg"
+  - name: "Kent Normelli"
+    role: "Försäljning"
+    direct: "+46 (0)16-15 02 78"
+    mobile: "+46 (0)76-800 95 00"
+    image: "/media/2016/05/kent.jpg"
+  - name: "Staffan Winberg"
+    role: "Försäljning"
+    direct: "+46 (0)16-15 02 76"
+    mobile: "+46 (0)70-558 35 89"
+    image: "/media/2019/10/staffan.jpg"
+  - name: "Carina Acimovic"
+    role: "Inköp, Orderadministratör"
+    direct: "+46 (0)16-15 02 72"
+    image: "/media/2016/05/carina.jpg"
+  - name: "Henrik Andersson"
+    role: "Produktion, Design"
+    direct: "+46 (0)16-15 02 70"
+    image: "/media/2016/06/henrik.jpg"
+---
+Alla medarbetare kontaktas via e-post genom *förnamn.efternamn@eqpack.se*
