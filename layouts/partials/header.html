@@ -1,4 +1,5 @@
 {{ $cur := . }}
+{{ $k := site.Data.kontakt }}
 <div class="util up"><div class="w">
   <a href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "findContact" }}</a>
   <nav aria-label="{{ i18n "languages" }}" style="display:contents">
@@ -7,6 +8,7 @@
   {{- end }}
   </nav>
 </div></div>
+<div class="hdwrap">
 <header class="w hd">
   <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "images/logo-small.png" | relURL }}" alt="" width="44" height="48">EQpack</a>
   <nav class="nav up" aria-label="{{ i18n "mainMenu" }}">
@@ -15,5 +17,37 @@
       <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
     {{- end }}
   </nav>
-  <a class="btn btn-w up" href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "contactUs" }}</a>
+  <a class="btn btn-w up hd-cta" href="{{ partial "ref.html" "/kontakt" }}">{{ i18n "contactUs" }}</a>
+  <button class="menu-btn up" type="button" aria-expanded="false" aria-controls="mobilmeny" data-menu-btn data-open="{{ i18n "menu" }}" data-close="{{ i18n "close" }}">
+    <span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-txt" data-menu-txt>{{ i18n "menu" }}</span>
+  </button>
 </header>
+</div>
+<div class="mnav" id="mobilmeny" data-menu hidden>
+  <div class="w mnav-in">
+    <nav aria-label="{{ i18n "mainMenu" }}">
+      <ul class="mnav-main">
+      {{- range $i, $m := site.Menus.main }}
+        {{- $active := or ($cur.IsMenuCurrent "main" $m) (and $m.Page ($cur.IsDescendant $m.Page)) }}
+        <li><a href="{{ $m.URL }}"{{ if $active }} aria-current="page"{{ end }}><i aria-hidden="true">{{ printf "%02d" (add $i 1) }}</i>{{ $m.Name }}</a></li>
+      {{- end }}
+      </ul>
+    </nav>
+    <nav class="mnav-sub" aria-label="{{ i18n "offer" }}">
+      <p class="up">{{ i18n "offer" }}</p>
+      <ul>
+        {{- range site.Menus.erbjudande }}{{ if ne .PageRef "/produkter-och-material" }}<li><a href="{{ .URL }}"{{ if $cur.IsMenuCurrent "erbjudande" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}{{ end }}
+        {{- range site.Menus.info }}<li><a href="{{ .URL }}"{{ if $cur.IsMenuCurrent "info" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </nav>
+    <div class="mnav-foot">
+      <a class="btn btn-w up" href="tel:{{ $k.telefon_href }}">{{ i18n "phone" }} {{ $k.telefon }}</a>
+      <a class="btn btn-o up" href="mailto:{{ $k.epost }}">{{ $k.epost }}</a>
+      <div class="mnav-lang" role="group" aria-label="{{ i18n "languages" }}">
+        {{- range .AllTranslations }}
+        <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.LanguageCode }}"{{ if eq .Language.Lang $cur.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.LanguageName }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>
